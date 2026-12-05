@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b6a5f36d0dce4a0a729e29ed15d42dfa",
+    "content-hash": "50b31f6751b558aa45fb27cd268c4b0c",
     "packages": [],
     "packages-dev": [
         {
@@ -221,16 +221,16 @@
         },
         {
             "name": "nikic/php-parser",
-            "version": "v5.9.0",
+            "version": "v5.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nikic/PHP-Parser.git",
-                "reference": "9e33da9553fe7786f0962b35f4e4ecf01be89def"
+                "reference": "95d3450d7b8421795182fb4e310aa3c949423fa7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nikic/PHP-Parser/zipball/9e33da9553fe7786f0962b35f4e4ecf01be89def",
-                "reference": "9e33da9553fe7786f0962b35f4e4ecf01be89def",
+                "url": "https://api.github.com/repos/nikic/PHP-Parser/zipball/95d3450d7b8421795182fb4e310aa3c949423fa7",
+                "reference": "95d3450d7b8421795182fb4e310aa3c949423fa7",
                 "shasum": ""
             },
             "require": {
@@ -272,10 +272,10 @@
             ],
             "support": {
                 "issues": "https://github.com/nikic/PHP-Parser/issues",
-                "source": "https://github.com/nikic/PHP-Parser/tree/v5.9.0"
+                "source": "https://github.com/nikic/PHP-Parser/tree/v5.10.0"
             },
-            "time": "2026-09-13T18:51:52+00:00",
-            "published-time": "2026-09-13T18:53:16+00:00"
+            "time": "2026-11-28T17:47:43+00:00",
+            "published-time": "2026-11-28T17:48:41+00:00"
         },
         {
             "name": "phar-io/manifest",
@@ -913,16 +913,16 @@
         },
         {
             "name": "psalm/phar",
-            "version": "7.22.1",
+            "version": "7.28.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/psalm/phar.git",
-                "reference": "353b3d26a92d02e7ae1803739758608f58dcc920"
+                "reference": "7fb8bdff5d870eacb8452f249d2af524d6bf0b85"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/psalm/phar/zipball/353b3d26a92d02e7ae1803739758608f58dcc920",
-                "reference": "353b3d26a92d02e7ae1803739758608f58dcc920",
+                "url": "https://api.github.com/repos/psalm/phar/zipball/7fb8bdff5d870eacb8452f249d2af524d6bf0b85",
+                "reference": "7fb8bdff5d870eacb8452f249d2af524d6bf0b85",
                 "shasum": ""
             },
             "require": {
@@ -942,10 +942,10 @@
             "description": "Composer-based Psalm Phar",
             "support": {
                 "issues": "https://github.com/psalm/phar/issues",
-                "source": "https://github.com/psalm/phar/tree/7.22.1"
+                "source": "https://github.com/psalm/phar/tree/7.28.0"
             },
-            "time": "2026-11-27T00:49:27+00:00",
-            "published-time": "2026-11-27T00:49:36+00:00"
+            "time": "2026-12-05T00:48:48+00:00",
+            "published-time": "2026-12-05T00:48:58+00:00"
         },
         {
             "name": "psr/clock",
