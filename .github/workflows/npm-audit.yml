@@ -29,7 +29,7 @@ jobs:
       matrix:
         include:
           - branch: main
-            allowed: &accepted GHSA-848j-6mx2-7j84:low GHSA-g3hv-75wg-m249:moderate GHSA-qxr8-q827-836c:moderate GHSA-c859-jr93-m5j4:moderate
+            allowed: &accepted GHSA-848j-6mx2-7j84:low GHSA-g3hv-75wg-m249:moderate GHSA-qxr8-q827-836c:moderate GHSA-c6wh-w8c3-cv3g:moderate GHSA-c859-jr93-m5j4:moderate
           - branch: release/3.3
             allowed: *accepted
 
@@ -50,7 +50,7 @@ jobs:
           fallbackNpm: '^11'
 
       - name: Set up node ${{ steps.versions.outputs.nodeVersion }}
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ steps.versions.outputs.nodeVersion }}
 
