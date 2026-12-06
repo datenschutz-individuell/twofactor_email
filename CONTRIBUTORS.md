@@ -37,7 +37,7 @@
 
 ### Use of AI and human oversight
 
-Contributors may use AI to refactor or verify code, and AI code reviews have made this code more robust. Where an AI contributed a substantial part, a comment in the source says so. Today Olav works with Anthropic's Claude Code; before that it was duck.ai with GPT-5 mini. The maintainers review every change by hand before merging it.
+Contributors may use AI to refactor or verify code, and AI code reviews have made this code more robust. Commits with AI-assisted content carry an `Assisted-by` trailer, see the [AI policy](AI_POLICY.md); commits from June to December 2026 name Claude in a `Co-Authored-By` trailer instead. Today Olav works with Anthropic's Claude Code; before that it was duck.ai with GPT-5 mini. The maintainers review every change by hand before merging it.
 
 ____
 

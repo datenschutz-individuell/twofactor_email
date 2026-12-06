@@ -11,7 +11,7 @@ The app plugs into Nextcloud's [two-factor provider framework](https://docs.next
 
 ## Contributing
 
-Contributions are welcome — see [CONTRIBUTING](../CONTRIBUTING.md).
+Contributions are welcome — see [CONTRIBUTING](../CONTRIBUTING.md). Contributions made with AI tools also follow the [AI policy](../AI_POLICY.md).
 
 ### Code
 

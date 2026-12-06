@@ -10,7 +10,7 @@ Please discuss non-trivial ideas in the [idea collection](https://github.com/dat
 
 ## Development
 
-Setting up a dev environment, running the test suite, coding standards, commit messages, SPDX headers, and the pull request workflow are all described in [doc/developers.md](doc/developers.md).
+Setting up a dev environment, running the test suite, coding standards, commit messages, SPDX headers, and the pull request workflow are all described in [doc/developers.md](doc/developers.md). Contributions made with AI tools also follow the [AI policy](AI_POLICY.md).
 
 ## Translations
 
