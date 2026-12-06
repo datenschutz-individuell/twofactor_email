@@ -32,7 +32,7 @@ $resendCooldown = (int)($_['resendCooldown'] ?? 0); // full cooldown in seconds
 $resendAvailableIn = (int)($_['resendAvailableIn'] ?? 0); // seconds left before a resend is allowed
 ?>
 <img class="two-factor-icon twofactor_email-challenge-icon"
-	 src="<?php print_unescaped(image_path('twofactor_email', 'app.svg')); ?>" alt="Icon depicting a letter and a user">
+	 src="<?php print_unescaped(image_path('twofactor_email', 'app.svg')); ?>" alt="">
 
 <?php if ($error === 'no-email'): ?>
 	<p class="warning">
