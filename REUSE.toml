@@ -17,6 +17,16 @@ SPDX-FileCopyrightText = "2024 Olav and Niklas Seyfarth, Contributors <https://g
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 
 [[annotations]]
+# Adapted from https://github.com/nextcloud/.github/blob/master/AI_POLICY.md
+path = "AI_POLICY.md"
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+    "2026 Nextcloud GmbH and Nextcloud contributors",
+    "2026 Olav and Niklas Seyfarth, Contributors <https://github.com/datenschutz-individuell/twofactor_email/blob/main/CONTRIBUTORS.md>",
+]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
 path = [".tx/config", "l10n/**.js", "l10n/**.json", "l10n/**.php"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Translators <https://github.com/datenschutz-individuell/twofactor_email/blob/main/CONTRIBUTORS.md>"

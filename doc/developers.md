@@ -11,20 +11,38 @@ The app plugs into Nextcloud's [two-factor provider framework](https://docs.next
 
 ## Contributing
 
-Contributions are welcome — see [CONTRIBUTING](../CONTRIBUTING.md).
+Contributions are welcome — see [CONTRIBUTING](../CONTRIBUTING.md). Contributions made with AI tools also follow the [AI policy](../AI_POLICY.md).
 
-1. **Branch off `main`** and keep one topic per pull request. A focused change can be reviewed properly; a mixed one usually cannot.
-2. **Run the checks locally before opening the PR** — CI runs the same ones, but finding it out yourself is faster:
+### Code
+
+- **Code fits the existing [architecture](architecture.md).** It follows [SOLID](https://en.wikipedia.org/wiki/SOLID) where that helps and stays as simple as possible ([KISS](https://en.wikipedia.org/wiki/KISS_principle)).
+- **Tests cover the real risks and likely edge cases**, not every conceivable one.
+- **Comments say why, and only where the code cannot.**
+- **Documentation is updated in the same pull request.** Short sentences and plain words keep it easy to understand and to translate.
+- **Every new dependency needs a reason** in the pull request. One from outside the Nextcloud ecosystem needs a detailed reason: why the app needs it, why Nextcloud's packages or the existing code cannot do the job, how well it is maintained, what its security advisories show, and that its licence is compatible with AGPL-3.0-or-later. The ecosystem is what Nextcloud publishes (`@nextcloud/*`, `nextcloud/*`) and what its maintained repositories depend on, such as Vue, Pinia and Vite.
+- **New files get SPDX headers.** Files that cannot carry one are annotated in `REUSE.toml`. CI checks [REUSE](https://reuse.software/) compliance.
+
+### Commits and pull requests
+
+1. **One pull request, one topic**, branched off `main`. A mixed change usually cannot be reviewed properly.
+2. **One task per commit.** Each commit builds and passes the tests. Fold corrections into the commit they belong to.
+3. **The commit message summarises the change briefly**, with the context needed to see why.
+4. **Run the checks locally before opening the pull request.** CI runs the same ones.
    ```
    composer test:unit:dev && composer psalm && composer cs:check
    npm run lint && npm run stylelint && npm test && npm run build
    ```
-   `composer cs:fix` applies the style fixes automatically. Note that Psalm *analyses* against the minimum PHP version the app supports, set as `phpVersion` in `psalm.xml`; that is not a limit on the interpreter it runs on. Should a tool ever refuse your default PHP, it says so, and an older interpreter next to it helps (on Arch Linux, for example, `php-legacy vendor/bin/psalm.phar`).
-3. **Add SPDX headers to new files.** The project is [REUSE](https://reuse.software/) compliant and CI enforces it; files that cannot carry a header (images, generated files) are annotated centrally in `REUSE.toml`.
-4. **Describe *why* in the commit message**, not *what* — the diff already shows what changed.
-5. **CI is the gate.** All checks have to pass; a red run will not be merged.
+   `composer cs:fix` fixes the style. Psalm analyses against the minimum PHP version set as `phpVersion` in `psalm.xml`, whatever interpreter runs it. If a tool refuses your PHP, use an older interpreter (on Arch Linux: `php-legacy vendor/bin/psalm.phar`).
+5. **The description explains the change**, in this order:
+   1. Context: the part of the app involved and how it works today.
+   2. Problem: what goes wrong, for whom, and the issue it fixes.
+   3. Solution: one part per commit, with the documentation it updates. Breaking changes are stated clearly.
+   4. Alternatives considered: advantages and drawbacks of each, and why it was not chosen.
+   5. Verification: the tests that ran. Changed behaviour is also checked in a [running Nextcloud](development-setup.md), wherever the change is reachable; unit tests do not reach routes, emails or the login flow.
+   6. Open points: limitations, what is left out, findings still open.
 
-If a change affects behavior, say how you verified it. Unit tests cover the services and the frontend logic, but route registration, emails and the login flow only show up in a running Nextcloud — see [development-setup.md](development-setup.md).
+   Do not restate the diff file by file.
+6. **Done means CI green.** A pull request is reviewed only when all checks pass, and merged only after a review. See also [what "ready" means](../REVIEW.md#what-ready-means-here).
 
 ## Security mechanisms
 
