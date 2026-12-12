@@ -10,6 +10,10 @@
 # minimum configuration for two package managers
 
 version: 2
+
+# Minor and patch updates arrive as one pull request per ecosystem and week,
+# so they are merged once instead of one by one with a rebase in between.
+# Majors stay separate: each one needs its own check for known blockers.
 updates:
   # Enable version updates for composer
   - package-ecosystem: "composer"
@@ -19,6 +23,9 @@ updates:
     schedule:
       interval: "weekly"
       day: "saturday"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
 
   # The tool projects are separate manifests in separate directories and are not
   # covered by the entry above.
@@ -27,6 +34,9 @@ updates:
     schedule:
       interval: "weekly"
       day: "saturday"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
 
   # Enable version updates for npm
   - package-ecosystem: "npm"
@@ -36,6 +46,9 @@ updates:
     schedule:
       interval: "weekly"
       day: "saturday"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
 
   # Enable version updates for the GitHub Actions used in our workflows
   - package-ecosystem: "github-actions"
@@ -45,6 +58,9 @@ updates:
     schedule:
       interval: "weekly"
       day: "saturday"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
 
   # The 3.3 line is maintained alongside main for the time being. Dependabot
   # reads this file from the default branch only, so each ecosystem needs a
@@ -55,6 +71,9 @@ updates:
     schedule:
       interval: "weekly"
       day: "saturday"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "composer"
     directory: "/vendor-bin/cs-fixer"
@@ -62,6 +81,9 @@ updates:
     schedule:
       interval: "weekly"
       day: "saturday"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "npm"
     directory: "/"
@@ -69,6 +91,9 @@ updates:
     schedule:
       interval: "weekly"
       day: "saturday"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -76,3 +101,6 @@ updates:
     schedule:
       interval: "weekly"
       day: "saturday"
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
