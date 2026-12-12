@@ -15,7 +15,7 @@ AI tools tend to drift into unrelated changes, restate the diff instead of expla
 
 ## Disclosure
 
-- **Pull requests:** The description gets a section "AI use" after the sections the [developer documentation](doc/developers.md#contributing) asks for. It names the tools and models and what they did, and the AI reviews that ran (tool, model, depth, rounds). The section "Open points" lists every finding of these reviews that is still open, minor ones included, and why. Long lists go into a collapsed `<details>` block.
+- **Pull requests:** The description ends with the section "AI use", the last one the [developer documentation](doc/developers.md#contributing) lists. It names the tools and models and what they did, and the AI reviews that ran (tool, model, depth, rounds). The section "Open points" lists every finding of these reviews that is still open, minor ones included, and why. Long lists go into a collapsed `<details>` block.
 - **Commits:** Each commit with AI-assisted content carries the trailer `Assisted-by: AGENT_NAME:MODEL_VERSION`, for example `Assisted-by: ClaudeCode:claude-opus-5-5`. Do not add `Co-authored-by` for the AI: the contributor is the only author.
 - **Issues and comments:** AI-drafted text ends with `Assisted by AGENT_NAME:MODEL_VERSION`.
 
