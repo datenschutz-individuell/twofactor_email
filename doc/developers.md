@@ -40,6 +40,9 @@ Contributions are welcome — see [CONTRIBUTING](../CONTRIBUTING.md). Contributi
    4. Alternatives considered: advantages and drawbacks of each, and why it was not chosen.
    5. Verification: the tests that ran. Changed behaviour is also checked in a [running Nextcloud](development-setup.md), wherever the change is reachable; unit tests do not reach routes, emails or the login flow.
    6. Open points: limitations, what is left out, findings still open.
+   7. AI use, if AI tools helped: what the [AI policy](../AI_POLICY.md#disclosure) asks for.
+
+   Dependency updates, and a change ported to another branch, use a shorter form: the reason in one sentence, with the pull requests it follows; the changes, one point per commit; what was held back, and why; what was checked beyond CI; open points, if there are any; AI use, as above. Each pull request can be understood on its own and links to its counterpart on the other branch.
 
    Do not restate the diff file by file.
 6. **Done means CI green.** A pull request is reviewed only when all checks pass, and merged only after a review. See also [what "ready" means](../REVIEW.md#what-ready-means-here).
