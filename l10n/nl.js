@@ -1,8 +1,8 @@
 OC.L10N.register(
     "twofactor_email",
     {
-    "You enabled email two-factor authentication for your account" : "Je schakelde tweestapsverificatie via e-mail in voor je account",
-    "You disabled email two-factor authentication for your account" : "Je schakelde tweestapsverificatie via e-mail uit voor je account",
+    "You enabled email two-factor authentication for your account" : "Je hebt tweestapsverificatie via e-mail voor je account ingeschakeld",
+    "You disabled email two-factor authentication for your account" : "Je hebt tweestapsverificatie via e-mail voor je account uitgeschakeld",
     "Email two-factor authentication was enabled by an admin" : "Tweestapsverificatie via e-mail is ingeschakeld door een beheerder",
     "Email two-factor authentication was disabled by an admin" : "Tweestapsverificatie via e-mail is uitgeschakeld door een beheerder",
     "Email two-factor authentication was disabled because your account has no email address" : "Tweestapsverificatie via e-mail is uitgeschakeld, omdat je account geen e-mailadres heeft",
