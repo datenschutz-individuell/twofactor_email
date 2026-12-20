@@ -52,7 +52,7 @@
     "@nextcloud/auth": "^2.6.0",
     "@nextcloud/axios": "^2.6.0",
     "@nextcloud/initial-state": "^3.0.0",
-    "@nextcloud/l10n": "^3.4.1",
+    "@nextcloud/l10n": "^3.5.0",
     "@nextcloud/logger": "^3.0.3",
     "@nextcloud/password-confirmation": "^6.2.1",
     "@nextcloud/router": "^3.2.0",
@@ -78,7 +78,7 @@
     "@vue/test-utils": "^2.6.0",
     "eslint": "^10.17.0",
     "happy-dom": "^21.0.4",
-    "vite": "^8.4.2",
+    "vite": "^8.4.4",
     "vitest": "^5.1.2"
   },
   "allowScripts": {
