@@ -68,6 +68,7 @@
     "npm": "^11.0.0"
   },
   "overrides": {
+    "domutils": "^4.1.2",
     "esbuild": "^0.28.1"
   },
   "devDependencies": {
