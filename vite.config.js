@@ -15,21 +15,13 @@ export default createAppConfig({
 	extractLicenseInformation: {
 		validateLicenses: true,
 	},
-	// The default of @nextcloud/vite-config puts everything two entry points
-	// share into a single chunk. That chunk then carries the settings pages
-	// into the login challenge, the one page every user loads on every login:
-	// 87 kB gzipped instead of 39 kB. Splitting per set of entry points first
-	// keeps the login challenge down to what it actually uses.
-	//
-	// These groups are the upstream default without its leading `shared` group,
-	// numbers included. Compare them whenever @nextcloud/vite-config moves to
-	// another pre-release, or to a new minor or major: a retuned threshold or a
-	// new group would otherwise be dropped silently, and nothing here measures
-	// the login challenge. A patch release of a stable line can be trusted.
+	// The default of @nextcloud/vite-config puts everything that two entry points
+	// share into one chunk. The login challenge, the page every user loads on every
+	// login, then also loads Vue, which it does not use: 95 kB gzipped instead of
+	// 44 kB. Splitting per set of entry points avoids that. Do not copy more from
+	// the default: `entriesAwareMergeThreshold`, or `minSize` together with the
+	// `remain` group, brings Vue back in.
 	codeSplitting: {
-		groups: [
-			{ name: 'common', entriesAware: true, entriesAwareMergeThreshold: 90_000, minSize: 70_000 },
-			{ name: 'remain' },
-		],
+		groups: [{ name: 'common', entriesAware: true }],
 	},
 })
