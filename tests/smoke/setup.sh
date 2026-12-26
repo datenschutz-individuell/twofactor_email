@@ -81,7 +81,7 @@ occ() { docker compose exec -T -u www-data nextcloud php occ --no-ansi "$@"; }
 
 printf 'waiting for the installation to finish '
 for _ in $(seq 1 60); do
-	if occ status 2>/dev/null | grep -q 'installed: true'; then echo ' done'; break; fi
+	if grep -q 'installed: true' <<<"$(occ status 2>/dev/null)"; then echo ' done'; break; fi
 	printf '.'
 	sleep 5
 done
