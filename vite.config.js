@@ -15,4 +15,13 @@ export default createAppConfig({
 	extractLicenseInformation: {
 		validateLicenses: true,
 	},
+	// The default of @nextcloud/vite-config puts everything that two entry points
+	// share into one chunk. The login challenge, the page every user loads on every
+	// login, then also loads Vue, which it does not use: 95 kB gzipped instead of
+	// 44 kB. Splitting per set of entry points avoids that. Do not copy more from
+	// the default: `entriesAwareMergeThreshold`, or `minSize` together with the
+	// `remain` group, brings Vue back in.
+	codeSplitting: {
+		groups: [{ name: 'common', entriesAware: true }],
+	},
 })
