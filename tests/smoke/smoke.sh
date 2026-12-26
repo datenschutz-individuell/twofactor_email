@@ -79,7 +79,10 @@ is() { [ "$2" = "$3" ] && ok "$1 ($2)" || bad "$1: got $2, expected $3"; }
 body_has() { grep -q -- "$2" "$TMP/body" && ok "$1" || bad "$1: '$2' not in the response"; }
 
 occ() { docker compose exec -T -u www-data nextcloud php occ --no-ansi "$@" 2>&1; }
-tfa_enabled() { occ twofactorauth:state admin | grep -q '^Two-factor authentication is enabled'; }
+# Prints `enabled` or `not enabled`, and nothing when occ gave no answer.
+# Never pipe occ into `grep -q`: grep stops reading at the first match, occ then fails
+# on its next write, and pipefail turns the match into a failure now and then.
+tfa_state() { occ twofactorauth:state admin | sed -nE 's/^Two-factor authentication is (enabled|not enabled) .*/\1/p'; }
 
 # An expired code for one user, without driving a login. The value is not a real
 # hash: nothing reads it back, the cleanup only asks whether one is stored.
@@ -161,7 +164,7 @@ run_checks() {
 	# The app keeps this state in Nextcloud's own two-factor registry, so occ can set
 	# it. (The 2.x branch used a user setting of its own — not interchangeable.)
 	occ twofactorauth:enable admin email >/dev/null
-	tfa_enabled && ok "provider switched on for the user" || bad "provider not registered as enabled"
+	is "provider switched on for the user" "$(tfa_state)" "enabled"
 
 	echo "-- login and challenge"
 	local tok redirect status
@@ -278,10 +281,10 @@ run_checks() {
 	stok=$(page_token "$BASE/settings/user/security")
 	status=$(post "$BASE/apps/twofactor_email/state/save" "$stok" "state=false")
 	is "state/save switches the provider off" "$status" "200"
-	tfa_enabled && bad "registry still reports it as enabled" || ok "registry reports it as off"
+	is "registry reports it as off" "$(tfa_state)" "not enabled"
 	status=$(post "$BASE/apps/twofactor_email/state/save" "$stok" "state=true")
 	is "state/save switches it on again" "$status" "200"
-	tfa_enabled && ok "registry reports it as enabled" || bad "registry still reports it as off"
+	is "registry reports it as enabled" "$(tfa_state)" "enabled"
 
 	# No HTTP route reaches either command, so nothing else in this run touches them.
 	# The user id is digits only because Nextcloud allows that and PHP then hands the
@@ -423,9 +426,13 @@ run_checks() {
 
 	echo "-- server log"
 	server_log >"$TMP/nclog"
-	if grep twofactor_email "$TMP/nclog" | grep -qE '"level":[34]'; then
+	local errors
+	errors=$(grep twofactor_email "$TMP/nclog" | grep -E '"level":[34]')
+	if [ ! -s "$TMP/nclog" ]; then
+		bad "the server log is empty or not readable"
+	elif [ -n "$errors" ]; then
 		bad "the app logged an error:"
-		grep twofactor_email "$TMP/nclog" | grep -E '"level":[34]' | head -3 | cut -c1-160 | sed 's/^/       /'
+		head -3 <<<"$errors" | cut -c1-160 | sed 's/^/       /'
 	else
 		ok "no app errors in the server log"
 	fi
@@ -690,7 +697,7 @@ for tag in "${TAGS[@]}"; do
 
 	# Fail fast and loudly: if occ does not answer, every following check would fail
 	# for the same reason and bury it.
-	if ! occ status | grep -q 'installed: true'; then
+	if ! grep -q 'installed: true' <<<"$(occ status)"; then
 		echo "  occ does not answer on this instance — skipping the checks:"
 		occ status 2>&1 | head -5 | sed 's/^/    /'
 		fail=$((fail + 1))
