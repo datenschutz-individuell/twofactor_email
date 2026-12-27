@@ -1,0 +1,8 @@
+{ "translations": {
+    "Email" : "อีเมล",
+    "Subject" : "หัวข้อ",
+    "Body" : "เนื้อหา",
+    "Proceed" : "ดำเนินการต่อ",
+    "Submit" : "ส่ง"
+},"pluralForm" :"nplurals=1; plural=0;"
+}
